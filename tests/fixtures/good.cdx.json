@@ -1,0 +1,25 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-20T10:00:00Z",
+    "authors": [{ "name": "Acme Build Team", "email": "build@acme.example" }],
+    "tools": { "components": [{ "type": "application", "group": "@cyclonedx", "name": "cyclonedx-npm", "version": "2.0.0" }] },
+    "component": { "type": "application", "bom-ref": "acme-app@1.0.0", "name": "acme-app", "version": "1.0.0", "supplier": { "name": "Acme" } }
+  },
+  "components": [
+    { "type": "library", "bom-ref": "pkg:npm/lodash@4.17.20", "name": "lodash", "version": "4.17.20", "purl": "pkg:npm/lodash@4.17.20", "supplier": { "name": "OpenJS Foundation" }, "licenses": [{ "license": { "id": "MIT" } }], "hashes": [{ "alg": "SHA-512", "content": "aa" }] },
+    { "type": "library", "bom-ref": "pkg:npm/express@4.21.2", "name": "express", "version": "4.21.2", "purl": "pkg:npm/express@4.21.2", "supplier": { "name": "OpenJS Foundation" }, "licenses": [{ "license": { "id": "MIT" } }], "hashes": [{ "alg": "SHA-512", "content": "bb" }],
+      "components": [
+        { "type": "library", "bom-ref": "pkg:npm/qs@6.13.0", "name": "qs", "version": "6.13.0", "purl": "pkg:npm/qs@6.13.0", "supplier": { "name": "ljharb" }, "licenses": [{ "expression": "BSD-3-Clause" }], "hashes": [{ "alg": "SHA-512", "content": "cc" }] }
+      ] },
+    { "type": "library", "bom-ref": "pkg:pypi/mysql-connector@8.0.0", "name": "mysql-connector", "version": "8.0.0", "purl": "pkg:pypi/mysql-connector@8.0.0?arch=x86_64", "supplier": { "name": "Oracle" }, "licenses": [{ "license": { "id": "GPL-2.0-only" } }], "hashes": [{ "alg": "SHA-256", "content": "dd" }] },
+    { "type": "library", "bom-ref": "pkg:maven/org.example/thing@2.0", "group": "org.example", "name": "thing", "version": "2.0", "purl": "pkg:maven/org.example/thing@2.0", "supplier": { "name": "Example Org" }, "licenses": [{ "license": { "name": "The Apache Software License, Version 2.0" } }], "hashes": [{ "alg": "SHA-512", "content": "ee" }] }
+  ],
+  "dependencies": [
+    { "ref": "acme-app@1.0.0", "dependsOn": ["pkg:npm/lodash@4.17.20", "pkg:npm/express@4.21.2", "pkg:pypi/mysql-connector@8.0.0", "pkg:maven/org.example/thing@2.0"] },
+    { "ref": "pkg:npm/express@4.21.2", "dependsOn": ["pkg:npm/qs@6.13.0"] }
+  ]
+}

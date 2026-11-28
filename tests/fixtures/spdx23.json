@@ -1,0 +1,21 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "acme-service",
+  "creationInfo": { "created": "2026-11-01T00:00:00Z", "creators": ["Tool: syft-1.0.0", "Organization: Acme"] },
+  "documentDescribes": ["SPDXRef-root"],
+  "packages": [
+    { "SPDXID": "SPDXRef-root", "name": "acme-service", "versionInfo": "3.2.1", "supplier": "Organization: Acme", "licenseConcluded": "NOASSERTION" },
+    { "SPDXID": "SPDXRef-requests", "name": "requests", "versionInfo": "2.31.0", "supplier": "Person: Kenneth Reitz (me@example.com)", "licenseConcluded": "Apache-2.0", "licenseDeclared": "Apache-2.0",
+      "checksums": [{ "algorithm": "SHA256", "checksumValue": "x" }],
+      "externalRefs": [{ "referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:pypi/requests@2.31.0" }] },
+    { "SPDXID": "SPDXRef-ghostscript", "name": "ghostscript", "versionInfo": "9.50", "supplier": "NOASSERTION", "licenseConcluded": "AGPL-3.0-or-later",
+      "externalRefs": [{ "referenceCategory": "SECURITY", "referenceType": "cpe23Type", "referenceLocator": "cpe:2.3:a:artifex:ghostscript:9.50:*:*:*:*:*:*:*" }] }
+  ],
+  "relationships": [
+    { "spdxElementId": "SPDXRef-DOCUMENT", "relationshipType": "DESCRIBES", "relatedSpdxElement": "SPDXRef-root" },
+    { "spdxElementId": "SPDXRef-root", "relationshipType": "DEPENDS_ON", "relatedSpdxElement": "SPDXRef-requests" },
+    { "spdxElementId": "SPDXRef-ghostscript", "relationshipType": "DEPENDENCY_OF", "relatedSpdxElement": "SPDXRef-root" }
+  ]
+}

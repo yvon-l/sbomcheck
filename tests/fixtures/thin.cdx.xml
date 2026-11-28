@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bom xmlns="http://cyclonedx.org/schema/bom/1.4" version="1">
+  <metadata>
+    <tools><tool><vendor>Example</vendor><name>scanner</name><version>0.1</version></tool></tools>
+  </metadata>
+  <components>
+    <component type="library" bom-ref="a"><name>left-pad</name><version>1.3.0</version><purl>pkg:npm/left-pad@1.3.0</purl><licenses><license><id>WTFPL</id></license></licenses></component>
+    <component type="library" bom-ref="b"><name>mystery-lib</name></component>
+    <component type="library" bom-ref="c"><name>libfoo</name><version>2.1</version><licenses><license><name>LicenseRef-Proprietary</name></license></licenses></component>
+  </components>
+</bom>

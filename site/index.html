@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sbomcheck · what's in this SBOM?</title>
+<meta name="description" content="Drop in a CycloneDX or SPDX software bill of materials and see what's in it, the licenses that come with it, whether it has the fields regulators expect, and any known vulnerabilities. The file stays in your browser. Free and open source.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="https://kimberly-wood.com/">~/kywood<span>_</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://kimberly-wood.com/tools/">Tools</a>
+      <a href="https://github.com/yvon-l/sbomcheck">Source</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p class="prompt">$ sbomcheck</p>
+    <h1 class="display h-lg">What's in this SBOM?</h1>
+    <p class="lede">A software bill of materials lists every piece of software inside a product. Drop one in to see what's in it, the licenses that come with it, and whether it has the fields people expect. CycloneDX or SPDX, JSON or XML.</p>
+
+    <div id="drop" class="drop">
+      <p class="drop-main"><label class="btn btn-solid" for="file">Choose a file</label> <span class="muted">or drop it here</span></p>
+      <input id="file" class="sr" type="file" accept=".json,.xml,.spdx,.cdx,.txt,application/json,application/xml,text/xml,text/plain">
+      <p class="drop-note">The file stays in your browser. Nothing is uploaded.</p>
+      <div class="form-links">
+        <details class="paste">
+          <summary>Paste it instead</summary>
+          <label class="sr" for="pasted">SBOM text</label>
+          <textarea id="pasted" rows="8" spellcheck="false" placeholder='{"bomFormat": "CycloneDX", ...}'></textarea>
+          <button id="read-pasted" class="btn" type="button">Read it</button>
+        </details>
+        <button id="example" class="linkish" type="button">Try an example</button>
+      </div>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="results"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="sees">
+      <h2>What this page sees</h2>
+      <p>The SBOM is read in your browser and never uploaded. If you choose to look up known vulnerabilities, the page sends only the package names and versions (as package URLs) to this site's small function on Cloudflare, which asks <a href="https://osv.dev/">OSV.dev</a> and passes the answer back. Nothing is stored or logged. No cookies, no analytics.</p>
+      <p>This is a first look. It isn't legal advice about licenses or a full security audit.</p>
+    </div>
+    <p class="fine">Made by <a href="https://kimberly-wood.com/">K.Y. Wood</a> · <a href="https://github.com/yvon-l/sbomcheck">source on GitHub</a> · MIT license · Found a mistake? <a href="https://github.com/yvon-l/sbomcheck/issues">Open an issue</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

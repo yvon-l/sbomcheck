@@ -1,0 +1,12 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "metadata": { "timestamp": "2026-11-20T10:00:00Z", "authors": [{ "name": "<img src=x onerror=\"window.__pwned=1\">" }],
+    "component": { "name": "<script>window.__pwned=1</script>", "version": "1" } },
+  "components": [
+    { "bom-ref": "x", "name": "<img src=x onerror=\"window.__pwned=1\">evil", "version": "1.0\"><svg onload=window.__pwned=1>", "purl": "javascript:window.__pwned=1",
+      "supplier": { "name": "<b onmouseover=window.__pwned=1>hover</b>", "url": ["javascript:alert(1)"] },
+      "licenses": [{ "license": { "name": "<iframe src=javascript:window.__pwned=1>" } }],
+      "externalReferences": [{ "type": "website", "url": "javascript:window.__pwned=1" }] }
+  ]
+}

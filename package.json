@@ -1,0 +1,14 @@
+{
+  "name": "sbomcheck",
+  "private": true,
+  "description": "Tests for sbomcheck. The site is the plain files in site/ plus one Cloudflare Pages Function in functions/, and needs no build.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=60000 tests/*.test.mjs",
+    "serve": "node tests/serve.mjs"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.8",
+    "playwright": "1.65.1"
+  }
+}
