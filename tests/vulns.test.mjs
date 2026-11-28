@@ -26,7 +26,7 @@ test("matches come back with plain, checked details, and withdrawn ones are drop
   assert.equal(d.vulns["GHSA-29mw-wpgm-hmr9"].severity, "Medium");
   assert.ok(!("GHSA-gone-gone-gone" in d.vulns));
   assert.ok(asked.every((a) => a.url.startsWith("https://api.osv.dev/v1/")), "only ever OSV");
-  assert.ok(asked.every((a) => a.init.redirect === "error"), "never follows a redirect");
+  assert.ok(asked.every((a) => a.init.redirect === "manual"), "never follows a redirect (Cloudflare accepts only follow or manual)");
 });
 
 test("a hostile advisory is cut down to plain text and checked fields", async () => {
@@ -71,6 +71,14 @@ test("when OSV is down the answer is a fixed word, nothing more", async () => {
   const res = await handle(post({ purls: ["pkg:npm/lodash@4.17.20"] }), { fetch: fakeOsv([], { down: true }) });
   assert.equal(res.status, 502);
   assert.deepEqual(await res.json(), { ok: false, error: "unavailable" });
+});
+
+test("a redirect from OSV is a failure, never followed", async () => {
+  const asked = [];
+  const redirecting = async (url, init) => { asked.push(url); return new Response(null, { status: 302, headers: { location: "https://evil.example/" } }); };
+  const res = await handle(post({ purls: ["pkg:npm/lodash@4.17.20"] }), { fetch: redirecting });
+  assert.equal(res.status, 502);
+  assert.deepEqual(asked, ["https://api.osv.dev/v1/querybatch"]);
 });
 
 test("valid package URLs", () => {

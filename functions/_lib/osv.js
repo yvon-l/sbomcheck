@@ -44,7 +44,7 @@ async function readJson(res) {
 async function call(doFetch, path, init, deadline) {
   const left = deadline - Date.now();
   if (left <= 500) throw new Error("timeout");
-  const res = await doFetch(`${OSV}${path}`, { ...init, redirect: "error", signal: AbortSignal.timeout(Math.min(left, 12000)) });
+  const res = await doFetch(`${OSV}${path}`, { ...init, redirect: "manual", signal: AbortSignal.timeout(Math.min(left, 12000)) });
   if (!res.ok) throw new Error(`status-${res.status}`);
   return readJson(res);
 }
