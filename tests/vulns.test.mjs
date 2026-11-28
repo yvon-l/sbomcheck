@@ -48,6 +48,11 @@ test("details stop at the request budget, and say how many were left out", async
   assert.ok(asked.length <= 41, `${asked.length} outbound requests`);
 });
 
+test("details are shared out across components, not spent on the first one", async () => {
+  const d = await (await handle(post({ purls: ["pkg:npm/many@1.0.0", "pkg:npm/lodash@4.17.20"] }), { fetch: fakeOsv([], { many: 60 }) })).json();
+  assert.ok(d.vulns["GHSA-35jh-r3h4-6jhm"] && d.vulns["GHSA-29mw-wpgm-hmr9"], "lodash gets its details even after a component with 60");
+});
+
 test("refusals: method, origin, content type, size, bad package URLs", async () => {
   const f = fakeOsv();
   assert.equal((await handle(post(null, {}, "GET"), { fetch: f })).status, 405);
