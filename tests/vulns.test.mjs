@@ -26,7 +26,7 @@ test("matches come back with plain, checked details, and withdrawn ones are drop
   assert.equal(d.vulns["GHSA-29mw-wpgm-hmr9"].severity, "Medium");
   assert.ok(!("GHSA-gone-gone-gone" in d.vulns));
   assert.ok(asked.every((a) => a.url.startsWith("https://api.osv.dev/v1/")), "only ever OSV");
-  assert.ok(asked.every((a) => a.init.redirect === "error"), "never follows a redirect");
+  assert.ok(asked.every((a) => a.init.redirect === "manual"), "never follows a redirect (Cloudflare accepts only follow or manual)");
 });
 
 test("a hostile advisory is cut down to plain text and checked fields", async () => {
@@ -46,6 +46,11 @@ test("details stop at the request budget, and say how many were left out", async
   assert.equal(Object.keys(d.vulns).length, 40);
   assert.equal(d.withoutDetails, 20);
   assert.ok(asked.length <= 41, `${asked.length} outbound requests`);
+});
+
+test("details are shared out across components, not spent on the first one", async () => {
+  const d = await (await handle(post({ purls: ["pkg:npm/many@1.0.0", "pkg:npm/lodash@4.17.20"] }), { fetch: fakeOsv([], { many: 60 }) })).json();
+  assert.ok(d.vulns["GHSA-35jh-r3h4-6jhm"] && d.vulns["GHSA-29mw-wpgm-hmr9"], "lodash gets its details even after a component with 60");
 });
 
 test("refusals: method, origin, content type, size, bad package URLs", async () => {
@@ -71,6 +76,14 @@ test("when OSV is down the answer is a fixed word, nothing more", async () => {
   const res = await handle(post({ purls: ["pkg:npm/lodash@4.17.20"] }), { fetch: fakeOsv([], { down: true }) });
   assert.equal(res.status, 502);
   assert.deepEqual(await res.json(), { ok: false, error: "unavailable" });
+});
+
+test("a redirect from OSV is a failure, never followed", async () => {
+  const asked = [];
+  const redirecting = async (url, init) => { asked.push(url); return new Response(null, { status: 302, headers: { location: "https://evil.example/" } }); };
+  const res = await handle(post({ purls: ["pkg:npm/lodash@4.17.20"] }), { fetch: redirecting });
+  assert.equal(res.status, 502);
+  assert.deepEqual(asked, ["https://api.osv.dev/v1/querybatch"]);
 });
 
 test("valid package URLs", () => {

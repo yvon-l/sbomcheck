@@ -205,3 +205,4 @@ pre.file { margin: 16px 0 0; padding: 16px; background: var(--card); border: 1px
   .comps th:nth-child(4), .comps td:nth-child(4) { display: none; }
   .drop { padding: 20px; }
 }
+.more-adv summary { margin-top: 8px; font-size: 14px; color: var(--muted); cursor: pointer; }

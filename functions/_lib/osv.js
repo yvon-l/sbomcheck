@@ -44,7 +44,7 @@ async function readJson(res) {
 async function call(doFetch, path, init, deadline) {
   const left = deadline - Date.now();
   if (left <= 500) throw new Error("timeout");
-  const res = await doFetch(`${OSV}${path}`, { ...init, redirect: "error", signal: AbortSignal.timeout(Math.min(left, 12000)) });
+  const res = await doFetch(`${OSV}${path}`, { ...init, redirect: "manual", signal: AbortSignal.timeout(Math.min(left, 12000)) });
   if (!res.ok) throw new Error(`status-${res.status}`);
   return readJson(res);
 }
@@ -103,8 +103,16 @@ export async function lookUp(purls, { fetch: doFetch = fetch, now = Date.now } =
   });
 
   // Details for as many advisories as the request budget allows.
-  const unique = [...new Set(out.flatMap((r) => r.ids))].sort();
-  const want = unique.slice(0, MAX_DETAILS);
+  // Taken in turn from each component, so every affected one gets some.
+  const unique = [...new Set(out.flatMap((r) => r.ids))];
+  const want = [];
+  for (let i = 0; want.length < MAX_DETAILS && out.some((r) => r.ids.length > i); i++) {
+    for (const r of out) {
+      const id = r.ids[i];
+      if (id && !want.includes(id)) want.push(id);
+      if (want.length >= MAX_DETAILS) break;
+    }
+  }
   const vulns = {};
   for (let i = 0; i < want.length; i += 10) {
     const part = want.slice(i, i + 10);

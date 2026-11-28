@@ -118,7 +118,8 @@ export function renderVulns(box, r, data) {
     const found = byPurl.get(c.lookup);
     const nameKey = [c.group, c.name].filter(Boolean).join(c.purl.startsWith("pkg:maven") ? ":" : "/").toLowerCase();
     const fixes = new Set();
-    const advisories = found.ids.map((id) => {
+    const ordered = [...found.ids].sort((a, b) => (data.vulns[b] ? 1 : 0) - (data.vulns[a] ? 1 : 0));
+    const advisories = ordered.map((id) => {
       const d = data.vulns[id];
       for (const f of d?.fixed?.[nameKey] || d?.fixed?.[c.name.toLowerCase()] || []) fixes.add(f);
       return el("li", {},
@@ -133,7 +134,10 @@ export function renderVulns(box, r, data) {
       el("div", {},
         el("p", { class: "finding-title", text: `${fullName(c)} ${c.version}` }),
         fixes.size ? el("p", { class: "finding-detail", text: `Fixed in ${[...fixes].slice(0, 4).join(", ")}` }) : null,
-        el("ul", { class: "advisories" }, advisories),
+        el("ul", { class: "advisories" }, advisories.slice(0, 5)),
+        advisories.length > 5 ? el("details", { class: "more-adv" },
+          el("summary", { text: `${advisories.length - 5} more` }),
+          el("ul", { class: "advisories" }, advisories.slice(5))) : null,
         found.more ? el("p", { class: "finding-detail", text: "OSV has more advisories for this one than it returned at once. See osv.dev for the full list." }) : null,
       ));
   });
