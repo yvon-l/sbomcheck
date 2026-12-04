@@ -8,7 +8,7 @@
     "serve": "node tests/serve.mjs"
   },
   "devDependencies": {
-    "@xmldom/xmldom": "0.9.8",
+    "@xmldom/xmldom": "0.9.12",
     "playwright": "1.65.1"
   }
 }
